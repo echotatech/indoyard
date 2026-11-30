@@ -1,7 +1,7 @@
 // Vercel serverless function: receives the "Submit your requirement" popup and emails it.
 // Needs one environment variable in Vercel: RESEND_API_KEY  (free account at resend.com)
 
-const TO = process.env.REQUIREMENT_TO || "info@echotatech.com";
+const TO = process.env.REQUIREMENT_TO || "mindzita247@gmail.com";
 const FROM = process.env.REQUIREMENT_FROM || "Indoyards <onboarding@resend.dev>";
 
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({
