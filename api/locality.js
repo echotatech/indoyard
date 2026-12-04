@@ -127,6 +127,17 @@ module.exports = async function handler(req, res) {
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
   html = setMeta(html, "description", description.slice(0, 170));
+  html = setMeta(
+  html,
+  "twitter:title",
+  `Properties in ${area.name}, Pune | Indoyards`
+);
+
+html = setMeta(
+  html,
+  "twitter:description",
+  description.slice(0, 170)
+);
   html = setPropertyMeta(html, "og:title", `Properties in ${area.name}, Pune | Indoyards`);
   html = setPropertyMeta(html, "og:description", description.slice(0, 170));
   html = setPropertyMeta(html, "og:url", canonical);
