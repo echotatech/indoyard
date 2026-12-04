@@ -1153,7 +1153,7 @@ function makePage(f,what,whatPlural){
   const h1=`${whatPlural} for ${verb} in ${loc}`;
   let title=`${h1}${f.locality?", Pune":""} – Discounted | Indoyards`;if(title.length>70)title=`${h1}${f.locality?", Pune":""} | Indoyards`;if(title.length>70)title=clip(h1,57)+" | Indoyards";
   const meta=clip(`Discounted ${whatPlural.toLowerCase()} for ${verb.toLowerCase()} in ${loc}${f.locality?", Pune":""}. See the normal ${lw} next to the Indoyards deal ${lw}, with photos. Owner numbers stay private.`,165);
-  const intro=[AREA_INTRO[f.locality]||"Indoyards lists properties in Baner, Hinjewadi and Wakad, all below their normal price.",
+  const intro=[AREA_INTRO[f.locality]||"Indoyards lists discounted properties across Pune, all below their normal price.",
     `Every ${what.toLowerCase()} on this page is listed below its normal ${lw}. Owners and builders set an Indoyards deal ${lw}, and our team checks each listing before it goes live.`,
     "Owner phone numbers are never shown. Tap “I'm interested” on any property and we'll call you to arrange a visit."].join("\n\n");
   const faqs=[
