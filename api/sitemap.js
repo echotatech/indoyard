@@ -6,8 +6,10 @@ function esc(v) {
 
 // Same slugs as api/locality.js. Add new areas here too.
 const AREA_SLUGS = [
-  "aundh", "balewadi", "baner", "bavdhan", "hadapsar", "hinjewadi", "kalyani-nagar",
-  "kharadi", "kothrud", "pimpri-chinchwad", "viman-nagar", "wagholi", "wakad"
+  "aundh", "balewadi", "baner", "bavdhan", "hadapsar",
+  "hinjewadi", "kalyani-nagar", "kharadi", "kondhwa", "koregaon-park",
+  "kothrud", "pimpri-chinchwad", "ravet", "shivajinagar", "undri",
+  "viman-nagar", "wagholi", "wakad", "yerawada"
 ];
 
 module.exports = async function handler(req, res) {
