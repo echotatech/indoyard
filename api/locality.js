@@ -96,6 +96,19 @@ function setMeta(html, name, content) {
     : html.replace(/<\/head>/i, `  ${tag}\n</head>`);
 }
 
+function setPropertyMeta(html, property, content) {
+  const tag = `<meta property="${property}" content="${escapeHtml(content)}">`;
+  const pattern = new RegExp(
+    `<meta\\s+property=["']${property}["'][^>]*>`,
+    "i"
+  );
+
+  return pattern.test(html)
+    ? html.replace(pattern, tag)
+    : html.replace(/<\/head>/i, `  ${tag}\n</head>`);
+}
+
+
 module.exports = async function handler(req, res) {
   const key = String(req.query.area || "").toLowerCase();
   const area = Object.prototype.hasOwnProperty.call(AREAS, key) ? AREAS[key] : null;
