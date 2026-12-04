@@ -17,10 +17,21 @@ module.exports = async function handler(req, res) {
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  const urls = [
-    { loc: `${site}/`, priority: "1.0" },
-    ...AREA_SLUGS.map(a => ({ loc: `${site}/properties-in-${a}`, priority: "0.9" }))
-  ];
+  
+const urls = [
+  { loc: `${site}/`, priority: "1.0" },
+
+  ...AREA_SLUGS.map(a => ({
+    loc: `${site}/properties-in-${a}`,
+    priority: "0.9"
+  })),
+
+  { loc: `${site}/about`, priority: "0.5" },
+  { loc: `${site}/contact`, priority: "0.5" },
+  { loc: `${site}/privacy`, priority: "0.3" },
+  { loc: `${site}/terms`, priority: "0.3" }
+];
+
 
   try {
     if (base && key) {
