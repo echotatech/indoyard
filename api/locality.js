@@ -74,7 +74,7 @@ const AREAS = {
   },
   wakad: {
     name: "Wakad",
-    blurb: "Wakad sits between Hinjewadi and the Mumbai–Bangalore highway, popular with IT professionals and families."
+    blurb: ""
   },
   yerawada: {
     name: "Yerawada",
