@@ -4,14 +4,73 @@
   "buildCommand": "",
   "outputDirectory": ".",
   "functions": {
-    "api/property.js": { "includeFiles": "index.html" },
-    "api/locality.js": { "includeFiles": "index.html" }
+    "api/property.js": {
+      "includeFiles": "index.html"
+    },
+    "api/locality.js": {
+      "includeFiles": "index.html"
+    }
   },
   "rewrites": [
-    { "source": "/property/:slug", "destination": "/api/property?slug=:slug" },
-    { "source": "/properties-in-baner", "destination": "/api/locality?area=baner" },
-    { "source": "/properties-in-hinjewadi", "destination": "/api/locality?area=hinjewadi" },
-    { "source": "/properties-in-wakad", "destination": "/api/locality?area=wakad" },
-    { "source": "/sitemap.xml", "destination": "/api/sitemap" }
+    {
+      "source": "/property/:slug",
+      "destination": "/api/property?slug=:slug"
+    },
+    {
+      "source": "/properties-in-aundh",
+      "destination": "/api/locality?area=aundh"
+    },
+    {
+      "source": "/properties-in-balewadi",
+      "destination": "/api/locality?area=balewadi"
+    },
+    {
+      "source": "/properties-in-baner",
+      "destination": "/api/locality?area=baner"
+    },
+    {
+      "source": "/properties-in-bavdhan",
+      "destination": "/api/locality?area=bavdhan"
+    },
+    {
+      "source": "/properties-in-hadapsar",
+      "destination": "/api/locality?area=hadapsar"
+    },
+    {
+      "source": "/properties-in-hinjewadi",
+      "destination": "/api/locality?area=hinjewadi"
+    },
+    {
+      "source": "/properties-in-kalyani-nagar",
+      "destination": "/api/locality?area=kalyani-nagar"
+    },
+    {
+      "source": "/properties-in-kharadi",
+      "destination": "/api/locality?area=kharadi"
+    },
+    {
+      "source": "/properties-in-kothrud",
+      "destination": "/api/locality?area=kothrud"
+    },
+    {
+      "source": "/properties-in-pimpri-chinchwad",
+      "destination": "/api/locality?area=pimpri-chinchwad"
+    },
+    {
+      "source": "/properties-in-viman-nagar",
+      "destination": "/api/locality?area=viman-nagar"
+    },
+    {
+      "source": "/properties-in-wagholi",
+      "destination": "/api/locality?area=wagholi"
+    },
+    {
+      "source": "/properties-in-wakad",
+      "destination": "/api/locality?area=wakad"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    }
   ]
 }
