@@ -246,6 +246,10 @@ footer .footlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220p
 #loc-body .listpane{max-width:none;flex:none;width:100%}
 #loc-body .listpane .cards{max-height:none;overflow:visible}
 .cards a.card{text-decoration:none;color:inherit}
+  @media (max-width:700px){
+  #f-area,#rq-area{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  #f-area .chip,#rq-area .chip{flex:none}
+}
 /* ===== "Submit your requirement" popup ===== */
 .rp-overlay{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
