@@ -7,59 +7,160 @@
 
   <title>Submit Your Property Requirement | Indoyards</title>
   <meta name="description" content="Submit your property requirement to Indoyards. Tell us what property you are looking for and our team will contact you with matching deals.">
+
   <link rel="canonical" href="https://www.indoyard.com/contact">
 
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Indoyards">
+  <meta property="og:title" content="Submit Your Property Requirement | Indoyards">
+  <meta property="og:description" content="Tell Indoyards what property you are looking for and discover matching property deals across Pune.">
+  <meta property="og:url" content="https://www.indoyard.com/contact">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Submit Your Property Requirement | Indoyards">
+  <meta name="twitter:description" content="Submit your property requirement to Indoyards.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
+    :root {
+      --bg: #F3F5F1;
+      --surface: #FFFFFF;
+      --line: #D8DDD5;
+      --fg: #15201C;
+      --muted: #52605A;
+      --accent: #0B6E66;
+      --accent-hover: #085953;
+      --accent-soft: #E0F0EC;
+      --display: "Bricolage Grotesque", sans-serif;
+      --body: "Figtree", sans-serif;
+    }
+
     * {
       box-sizing: border-box;
     }
 
-    body {
-      margin: 0;
-      padding: 35px 16px;
-      background: #f5f7f3;
-      color: #15201c;
-      font-family: Arial, sans-serif;
+    html {
+      scroll-behavior: smooth;
     }
 
-    .contact-wrap {
-      max-width: 620px;
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(1160px, calc(100% - 40px));
       margin: 0 auto;
     }
 
+    /* Header - same as About page */
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo img {
+      width: auto;
+      height: 62px;
+      display: block;
+    }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .header-links a {
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .header-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background .2s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Contact form */
+
+    .contact-wrap {
+      width: min(620px, calc(100% - 32px));
+      margin: 45px auto 65px;
+    }
+
     .rp-card {
-      background: #fff;
-      border: 1px solid #dce3dc;
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 8px 30px rgba(0,0,0,.06);
+      box-shadow: 0 8px 30px rgba(0,0,0,.05);
     }
 
     .rp-top {
       padding: 28px 25px 20px;
       text-align: center;
-      background: #f3f6f1;
+      background: var(--accent-soft);
     }
 
     .rp-pill {
       display: inline-block;
       padding: 7px 13px;
       border-radius: 30px;
-      background: #e0eee8;
-      color: #0b6e66;
+      background: #fff;
+      color: var(--accent);
       font-size: 12px;
       font-weight: 700;
     }
 
     .rp-top h1 {
       margin: 16px 0 9px;
-      font-size: 28px;
-      line-height: 1.25;
+      font-family: var(--display);
+      font-size: clamp(27px, 5vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -.02em;
     }
 
     .rp-top p {
       margin: 0;
-      color: #59665f;
+      color: var(--muted);
       font-size: 14px;
       line-height: 1.6;
     }
@@ -84,18 +185,18 @@
     .field textarea {
       width: 100%;
       padding: 13px 14px;
-      border: 1px solid #d5ddd6;
+      border: 1px solid var(--line);
       border-radius: 9px;
       background: #fff;
-      color: #15201c;
-      font: inherit;
+      color: var(--fg);
+      font-family: var(--body);
       font-size: 15px;
       outline: none;
     }
 
     .field input:focus,
     .field textarea:focus {
-      border-color: #0b6e66;
+      border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(11,110,102,.10);
     }
 
@@ -108,15 +209,15 @@
     .phone {
       display: flex;
       align-items: center;
-      border: 1px solid #d5ddd6;
+      border: 1px solid var(--line);
       border-radius: 9px;
       overflow: hidden;
     }
 
     .phone > span {
       padding: 13px;
-      background: #f3f6f1;
-      color: #52605a;
+      background: var(--bg);
+      color: var(--muted);
       font-weight: 700;
     }
 
@@ -146,15 +247,16 @@
       border: 0;
       border-radius: 9px;
       padding: 15px 20px;
-      background: #0b6e66;
+      background: var(--accent);
       color: #fff;
+      font-family: var(--body);
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .rp-submit:hover {
-      background: #085b55;
+      background: var(--accent-hover);
     }
 
     .rp-submit:disabled {
@@ -168,7 +270,7 @@
       justify-content: center;
       gap: 8px;
       margin-top: 17px;
-      color: #66736b;
+      color: var(--muted);
       font-size: 12px;
       line-height: 1.5;
       text-align: center;
@@ -188,14 +290,17 @@
       border-radius: 50%;
       background: #e1f2e7;
       color: #168044;
+      font-size: 30px;
+      font-weight: 700;
     }
 
     .rp-ok h2 {
       margin: 16px 0 8px;
+      font-family: var(--display);
     }
 
     .rp-ok p {
-      color: #52605a;
+      color: var(--muted);
       font-size: 14px;
       line-height: 1.6;
     }
@@ -205,31 +310,101 @@
       margin-top: 15px;
       padding: 13px 22px;
       border-radius: 9px;
-      background: #0b6e66;
+      background: var(--accent);
       color: #fff;
       text-decoration: none;
       font-weight: 700;
+    }
+
+    .browse-btn:hover {
+      background: var(--accent-hover);
     }
 
     [hidden] {
       display: none !important;
     }
 
-    @media (max-width: 480px) {
-      body {
-        padding: 18px 12px;
+    /* Footer - same as About page */
+
+    .site-footer {
+      padding: 25px 0;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Mobile responsive */
+
+    @media (max-width: 760px) {
+      .wrap {
+        width: min(100% - 32px, 600px);
+      }
+
+      .header-inner {
+        min-height: auto;
+        padding: 10px 0;
+      }
+
+      .logo img {
+        height: 52px;
+      }
+
+      .header-links {
+        gap: 12px;
+        font-size: 14px;
+      }
+
+      .contact-wrap {
+        margin: 28px auto 45px;
       }
 
       .rp-top {
         padding: 23px 18px 18px;
       }
 
-      .rp-top h1 {
-        font-size: 24px;
-      }
-
       .rp-body {
         padding: 20px 18px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .header-links {
+        gap: 9px;
+        font-size: 13px;
+      }
+
+      .header-links .btn {
+        padding: 0 11px;
       }
     }
   </style>
@@ -237,116 +412,155 @@
 
 <body>
 
-  <main class="contact-wrap">
+  <!-- Header - same as About page -->
 
-    <div class="rp-card">
+  <header class="site-header">
+    <div class="wrap header-inner">
 
-      <div class="rp-top">
-        <span class="rp-pill">Mehenga Property, Saste Daam!</span>
+      <a class="logo" href="/" aria-label="Indoyards homepage">
+        <img src="/logo.png.png" alt="Indoyards">
+      </a>
 
-        <h1>Submit your requirement</h1>
-
-        <p>
-          Tell us what you're looking for in Baner, Wakad or Hinjewadi.
-          The Indoyards team will find discounted matches and call you.
-        </p>
-      </div>
-
-      <form class="rp-body" id="rp-form" novalidate>
-
-        <label class="field">
-          <span>Full name</span>
-          <input
-            id="rp-name"
-            autocomplete="name"
-            maxlength="80"
-            placeholder="e.g. Rahul Sharma"
-            required
-          >
-        </label>
-
-        <label class="field">
-          <span>Mobile number</span>
-          <span class="phone">
-            <span>+91</span>
-            <input
-              id="rp-phone"
-              inputmode="numeric"
-              maxlength="14"
-              autocomplete="tel-national"
-              placeholder="10-digit mobile number"
-              aria-label="10-digit mobile number"
-              required
-            >
-          </span>
-        </label>
-
-        <label class="field">
-          <span>Email</span>
-          <input
-            id="rp-email"
-            type="email"
-            autocomplete="email"
-            maxlength="120"
-            placeholder="you@example.com"
-            required
-          >
-        </label>
-
-        <label class="field">
-          <span>Your exact requirement</span>
-          <textarea
-            id="rp-need"
-            maxlength="1000"
-            placeholder="e.g. 2 BHK flat for rent in Wakad, budget up to ₹25,000/month, semi-furnished"
-            required
-          ></textarea>
-        </label>
-
-        <input
-          class="rp-hp"
-          id="rp-hp"
-          type="text"
-          name="website"
-          tabindex="-1"
-          autocomplete="off"
-          aria-hidden="true"
-        >
-
-        <p class="err" id="rp-err" role="alert"></p>
-
-        <button class="rp-submit" type="submit" id="rp-submit">
-          Send my requirement
-        </button>
-
-        <div class="privacy">
-          <span aria-hidden="true">🔒</span>
-          <span>Free to submit. Only the Indoyards team sees your details.</span>
-        </div>
-
-      </form>
-
-      <div class="rp-ok" id="rp-thanks" hidden>
-        <span class="rp-tick" aria-hidden="true">✓</span>
-        <h2>Thank you!</h2>
-        <p id="rp-thanks-msg" role="status"></p>
-        <a class="browse-btn" href="/">Browse properties</a>
-      </div>
+      <nav class="header-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="tel:+918180053763">Call us</a>
+        <a class="btn" href="/">Explore properties</a>
+      </nav>
 
     </div>
+  </header>
+
+  <main>
+
+    <!-- Existing Submit your requirement form -->
+
+    <section class="contact-wrap">
+
+      <div class="rp-card">
+
+        <div class="rp-top">
+          <span class="rp-pill">Mehenga Property, Saste Daam!</span>
+
+          <h1>Submit your requirement</h1>
+
+          <p>
+            Tell us what you're looking for in Baner, Wakad or Hinjewadi.
+            The Indoyards team will find discounted matches and call you.
+          </p>
+        </div>
+
+        <form class="rp-body" id="rp-form" novalidate>
+
+          <label class="field">
+            <span>Full name</span>
+            <input
+              id="rp-name"
+              autocomplete="name"
+              maxlength="80"
+              placeholder="e.g. Rahul Sharma"
+            >
+          </label>
+
+          <label class="field">
+            <span>Mobile number</span>
+            <span class="phone">
+              <span>+91</span>
+              <input
+                id="rp-phone"
+                inputmode="numeric"
+                maxlength="14"
+                autocomplete="tel-national"
+                placeholder="10-digit mobile number"
+                aria-label="10-digit mobile number"
+              >
+            </span>
+          </label>
+
+          <label class="field">
+            <span>Email</span>
+            <input
+              id="rp-email"
+              type="email"
+              autocomplete="email"
+              maxlength="120"
+              placeholder="you@example.com"
+            >
+          </label>
+
+          <label class="field">
+            <span>Your exact requirement</span>
+            <textarea
+              id="rp-need"
+              maxlength="1000"
+              placeholder="e.g. 2 BHK flat for rent in Wakad, budget up to ₹25,000/month, semi-furnished, needed by 1 December"
+            ></textarea>
+          </label>
+
+          <input
+            class="rp-hp"
+            id="rp-hp"
+            type="text"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          >
+
+          <p class="err" id="rp-err" role="alert"></p>
+
+          <button class="rp-submit" type="submit" id="rp-submit">
+            Send my requirement
+          </button>
+
+          <div class="privacy">
+            <span aria-hidden="true">🔒</span>
+            <span>Free to submit. Only the Indoyards team sees your details.</span>
+          </div>
+
+        </form>
+
+        <div class="rp-ok" id="rp-thanks" hidden>
+          <span class="rp-tick" aria-hidden="true">✓</span>
+          <h2>Thank you!</h2>
+          <p id="rp-thanks-msg" role="status"></p>
+          <a class="browse-btn" href="/">Browse properties</a>
+        </div>
+
+      </div>
+
+    </section>
 
   </main>
 
-  <!-- Supabase library -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Footer - same as About page -->
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+
+      <span>
+        © <span id="year"></span> Indoyards. All rights reserved.
+      </span>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/about">About Us</a>
+        <a href="tel:+918180053763">Contact</a>
+      </nav>
+
+    </div>
+  </footer>
 
   <script>
     "use strict";
 
-    // Existing Indoyards Supabase project configuration
-    const SUPABASE_URL = "https://vjzfpqflmthoshcfxial.supabase.co";
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
 
-    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZqemZwcWZsbXRob3NoY2Z4aWFsIiwiaWF0IjoxNzgyMjc5MTE2LCJleHAiOjIwOTc4NTUxMTZ9.kPWSZnaqflHc";
+    const SUPABASE_URL =
+      "https://vjzfpqflmthoshcfxial.supabase.co";
+
+    const SUPABASE_ANON_KEY =
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZqemZwcWZsbXRob3NoY2Z4aWFsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIyNzkxMTYsImV4cCI6MjA5Nzg1NTExNn0.kPWSZnaqflHc";
 
     const sb = window.supabase.createClient(
       SUPABASE_URL,
@@ -361,7 +575,10 @@
       /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 
     const rpDigits = value =>
-      String(value || "").replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "").slice(0, 10);
+      String(value || "")
+        .replace(/\D/g, "")
+        .replace(/^91(?=\d{10}$)/, "")
+        .slice(0, 10);
 
     const fmtPhone = p =>
       p.slice(0, 5) + " " + p.slice(5);
@@ -393,7 +610,8 @@
       }
 
       if (!validPhone(d.phone)) {
-        err.textContent = "Enter a 10-digit Indian mobile number starting with 6, 7, 8 or 9.";
+        err.textContent =
+          "Enter a 10-digit Indian mobile number starting with 6, 7, 8 or 9.";
         return;
       }
 
@@ -403,7 +621,8 @@
       }
 
       if (d.requirement.length < 10) {
-        err.textContent = "Describe what you need in a few words (at least 10 characters).";
+        err.textContent =
+          "Describe what you need in a few words (at least 10 characters).";
         return;
       }
 
@@ -413,10 +632,8 @@
 
       try {
 
-        // Hidden honeypot: if filled, pretend success and send nothing.
         if (!d.website) {
 
-          // Same database row format as the existing website popup.
           const row = {
             category: "other",
             deal: "sale",
@@ -431,7 +648,6 @@
             email: d.email
           };
 
-          // Save to Supabase and send the email together.
           const [saved, mailed] = await Promise.allSettled([
 
             sb.from("requirements").insert(row).then(({ error }) => {
@@ -450,8 +666,6 @@
 
           ]);
 
-          // Match the existing popup behaviour:
-          // success if at least one operation succeeds.
           if (
             saved.status !== "fulfilled" &&
             mailed.status !== "fulfilled"
@@ -460,11 +674,17 @@
           }
 
           if (saved.status !== "fulfilled") {
-            console.warn("Requirement email sent, but database saving failed:", saved.reason);
+            console.warn(
+              "Requirement email sent, but database saving failed:",
+              saved.reason
+            );
           }
 
           if (mailed.status !== "fulfilled") {
-            console.warn("Requirement saved, but email sending failed:", mailed.reason);
+            console.warn(
+              "Requirement saved, but email sending failed:",
+              mailed.reason
+            );
           }
         }
 
@@ -491,6 +711,9 @@
       }
     });
   </script>
+
+  <!-- Supabase library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 </body>
 </html>
