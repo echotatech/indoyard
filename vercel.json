@@ -49,12 +49,32 @@
       "destination": "/api/locality?area=kharadi"
     },
     {
+      "source": "/properties-in-kondhwa",
+      "destination": "/api/locality?area=kondhwa"
+    },
+    {
+      "source": "/properties-in-koregaon-park",
+      "destination": "/api/locality?area=koregaon-park"
+    },
+    {
       "source": "/properties-in-kothrud",
       "destination": "/api/locality?area=kothrud"
     },
     {
       "source": "/properties-in-pimpri-chinchwad",
       "destination": "/api/locality?area=pimpri-chinchwad"
+    },
+    {
+      "source": "/properties-in-ravet",
+      "destination": "/api/locality?area=ravet"
+    },
+    {
+      "source": "/properties-in-shivajinagar",
+      "destination": "/api/locality?area=shivajinagar"
+    },
+    {
+      "source": "/properties-in-undri",
+      "destination": "/api/locality?area=undri"
     },
     {
       "source": "/properties-in-viman-nagar",
@@ -67,6 +87,10 @@
     {
       "source": "/properties-in-wakad",
       "destination": "/api/locality?area=wakad"
+    },
+    {
+      "source": "/properties-in-yerawada",
+      "destination": "/api/locality?area=yerawada"
     },
     {
       "source": "/sitemap.xml",
