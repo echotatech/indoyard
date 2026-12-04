@@ -97,38 +97,34 @@ const anonKey =
       return res.status(404).send("Property is no longer available");
     }
 
-    const fallbackTitle =
-      `${property.title || property.property_name} in ` +
-      `${property.locality}, Pune | Indoyards`;
+    const propertyName = removeSample(
+  property.title || property.property_name || "Property"
+);
 
-    const title = property.seo_title || fallbackTitle;
+const propertyHeading = removeSample(
+  `${propertyName} in ${property.locality || "Pune"}, Pune`
+);
 
-    const description = (
-      property.seo_description ||
-      `${property.title || property.property_name} in ` +
-      `${property.locality}, Pune. View pricing, amenities and property details on Indoyards.`
-    ).slice(0, 170);
+const fallbackTitle = `${propertyHeading} | Indoyards`;
 
-    const keywords = property.seo_keywords || [
-      property.title,
-      property.property_name,
-      property.locality,
-      "property in Pune",
-      "Indoyards"
-    ].filter(Boolean).join(", ");
+const title = removeSample(property.seo_title || fallbackTitle);
 
-    const canonical = `${siteUrl}/property/${slug}`;
+const description = removeSample(
+  property.seo_description ||
+  `${propertyHeading}. View pricing, amenities and property details on Indoyards.`
+).slice(0, 170);
 
-    const htmlPath = path.join(process.cwd(), "index.html");
-    let html = readFileSync(htmlPath, "utf8");
+const canonical = `${siteUrl}/property/${slug}`;
 
-    html = html.replace(
-      /<title>[\s\S]*?<\/title>/i,
-      `<title>${escapeHtml(title)}</title>`
-    );
+const htmlPath = path.join(process.cwd(), "index.html");
+let html = readFileSync(htmlPath, "utf8");
 
-    html = setMeta(html, "description", description);
-    html = setMeta(html, "keywords", keywords);
+html = html.replace(
+  /<title>[\s\S]*?<\/title>/i,
+  `<title>${escapeHtml(title)}</title>`
+);
+
+html = setMeta(html, "description", description);
 
     const canonicalTag =
       `<link rel="canonical" href="${escapeHtml(canonical)}">`;
