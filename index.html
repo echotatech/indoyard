@@ -520,53 +520,64 @@ footer .footlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220p
 </section>
 </main>
 
+
 <footer>
-  <nav class="wrap footlinks" aria-label="Properties by locality">
-  <div><b>Explore properties</b>
-    <ul>
-      <li><a href="/properties-in-aundh">Properties in Aundh</a></li>
-      <li><a href="/properties-in-balewadi">Properties in Balewadi</a></li>
-      <li><a href="/properties-in-baner">Properties in Baner</a></li>
-      <li><a href="/properties-in-bavdhan">Properties in Bavdhan</a></li>
-      <li><a href="/properties-in-hadapsar">Properties in Hadapsar</a></li>
-      <li><a href="/properties-in-hinjewadi">Properties in Hinjewadi</a></li>
-      <li><a href="/properties-in-kalyani-nagar">Properties in Kalyani Nagar</a></li>
-      <li><a href="/properties-in-kharadi">Properties in Kharadi</a></li>
-      <li><a href="/properties-in-kondhwa">Properties in Kondhwa</a></li>
-      <li><a href="/properties-in-koregaon-park">Properties in Koregaon Park</a></li>
-      <li><a href="/properties-in-kothrud">Properties in Kothrud</a></li>
-      <li><a href="/properties-in-pimpri-chinchwad">Properties in Pimpri Chinchwad</a></li>
-      <li><a href="/properties-in-ravet">Properties in Ravet</a></li>
-      <li><a href="/properties-in-shivajinagar">Properties in Shivajinagar</a></li>
-      <li><a href="/properties-in-undri">Properties in Undri</a></li>
-      <li><a href="/properties-in-viman-nagar">Properties in Viman Nagar</a></li>
-      <li><a href="/properties-in-wagholi">Properties in Wagholi</a></li>
-      <li><a href="/properties-in-wakad">Properties in Wakad</a></li>
-      <li><a href="/properties-in-yerawada">Properties in Yerawada</a></li>
-      <li><a href="/sitemap.xml">Sitemap</a></li>
-    </ul>
+  <nav class="wrap footlinks footer-columns" aria-label="Footer navigation">
+
+    <!-- Explore Properties Column: Existing links preserved -->
+    <div class="footer-column">
+      <b>Explore properties</b>
+      <ul>
+        <li><a href="/properties-in-aundh">Properties in Aundh</a></li>
+        <li><a href="/properties-in-balewadi">Properties in Balewadi</a></li>
+        <li><a href="/properties-in-baner">Properties in Baner</a></li>
+        <li><a href="/properties-in-bavdhan">Properties in Bavdhan</a></li>
+        <li><a href="/properties-in-hadapsar">Properties in Hadapsar</a></li>
+        <li><a href="/properties-in-hinjewadi">Properties in Hinjewadi</a></li>
+        <li><a href="/properties-in-kalyani-nagar">Properties in Kalyani Nagar</a></li>
+        <li><a href="/properties-in-kharadi">Properties in Kharadi</a></li>
+        <li><a href="/properties-in-kondhwa">Properties in Kondhwa</a></li>
+        <li><a href="/properties-in-koregaon-park">Properties in Koregaon Park</a></li>
+        <li><a href="/properties-in-kothrud">Properties in Kothrud</a></li>
+        <li><a href="/properties-in-pimpri-chinchwad">Properties in Pimpri Chinchwad</a></li>
+        <li><a href="/properties-in-ravet">Properties in Ravet</a></li>
+        <li><a href="/properties-in-shivajinagar">Properties in Shivajinagar</a></li>
+        <li><a href="/properties-in-undri">Properties in Undri</a></li>
+        <li><a href="/properties-in-viman-nagar">Properties in Viman Nagar</a></li>
+        <li><a href="/properties-in-wagholi">Properties in Wagholi</a></li>
+        <li><a href="/properties-in-wakad">Properties in Wakad</a></li>
+        <li><a href="/properties-in-yerawada">Properties in Yerawada</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+
+    <!-- Company Column -->
+    <div class="footer-column company-footer-column">
+      <b>Company</b>
+      <ul>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact">Contact Us</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+
+  </nav>
+
+  <!-- Existing popular searches -->
+  <nav class="wrap footlinks" id="footLinks"
+       aria-label="Popular searches" hidden></nav>
+
+  <!-- Copyright and contact -->
+  <div class="wrap">
+    <span>© Indoyards · Properties at discount</span>
+    <span class="num">
+      Call / WhatsApp +91 81800 53763 ·
+      <button class="linkbtn" data-act="admin">Admin login</button>
+    </span>
   </div>
-    <!-- Company Footer Column -->
-<div class="company-footer-column">
-  <h3>Company</h3>
-  <ul>
-    <li><a href="/about">About Us</a></li>
-    <li><a href="/contact">Contact Us</a></li>
-    <li><a href="/privacy">Privacy Policy</a></li>
-    <li><a href="/terms">Terms &amp; Conditions</a></li>
-  </ul>
-</div>
-</nav>
-  <nav class="wrap footlinks" id="footLinks" aria-label="Popular searches" hidden></nav>
-  <nav class="wrap footlinks" aria-label="Company information">
-  <div>
-    <b>Company</b>
-    <ul>
-      <li><a href="/about">About Us</a></li>
-    </ul>
-  </div>
-</nav>
-  <div class="wrap"><span>© Indoyards · Properties at discount</span><span class="num">Call / WhatsApp +91 81800 53763 · <button class="linkbtn" data-act="admin">Admin login</button></span></div></footer>
+</footer>
+
 <!-- "Submit your requirement" popup -->
 <div class="rp-overlay" id="rp" hidden>
   <div class="rp-card" role="dialog" aria-modal="true" aria-labelledby="rp-title" aria-describedby="rp-sub" tabindex="-1">
