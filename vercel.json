@@ -13,6 +13,14 @@
   },
   "rewrites": [
     {
+  "source": "/about",
+  "destination": "/about.html"
+},
+{
+  "source": "/about/",
+  "destination": "/about.html"
+},
+    {
       "source": "/property/:slug",
       "destination": "/api/property?slug=:slug"
     },
