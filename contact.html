@@ -1,0 +1,53 @@
+
+<section class="rp-contact">
+  <div class="rp-card">
+    <div class="rp-top">
+      <span class="rp-pill">Mehenga Property, Saste Daam!</span>
+      <h1>Submit your requirement</h1>
+      <p>Tell us what you're looking for. The Indoyards team will find discounted matches and call you.</p>
+    </div>
+
+    <form class="rp-body" id="rp-form" novalidate>
+      <label class="field">
+        <span>Full name</span>
+        <input id="rp-name" autocomplete="name" maxlength="80" placeholder="e.g. Rahul Sharma">
+      </label>
+
+      <label class="field">
+        <span>Mobile number</span>
+        <span class="phone">
+          <span>+91</span>
+          <input id="rp-phone" inputmode="numeric" maxlength="14" autocomplete="tel-national" placeholder="10-digit mobile number" aria-label="10-digit mobile number">
+        </span>
+      </label>
+
+      <label class="field">
+        <span>Email</span>
+        <input id="rp-email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
+      </label>
+
+      <label class="field">
+        <span>Your exact requirement</span>
+        <textarea id="rp-need" maxlength="1000" placeholder="e.g. 2 BHK flat for rent in Wakad, budget up to ₹25,000/month, semi-furnished"></textarea>
+      </label>
+
+      <input class="rp-hp" id="rp-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <p class="err" id="rp-err" role="alert"></p>
+
+      <button class="btn deal rp-submit" type="submit" id="rp-submit">
+        Send my requirement
+      </button>
+
+      <div class="privacy">
+        <span>Free to submit. Only the Indoyards team sees your details.</span>
+      </div>
+    </form>
+
+    <div class="rp-body rp-ok" id="rp-thanks" hidden>
+      <h2>Thank you!</h2>
+      <p id="rp-thanks-msg" role="status"></p>
+      <a class="btn" href="/">Browse properties</a>
+    </div>
+  </div>
+</section>
