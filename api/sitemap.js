@@ -4,6 +4,12 @@ function esc(v) {
   })[c]);
 }
 
+// Same slugs as api/locality.js. Add new areas here too.
+const AREA_SLUGS = [
+  "aundh", "balewadi", "baner", "bavdhan", "hadapsar", "hinjewadi", "kalyani-nagar",
+  "kharadi", "kothrud", "pimpri-chinchwad", "viman-nagar", "wagholi", "wakad"
+];
+
 module.exports = async function handler(req, res) {
   const site = (process.env.SITE_URL || "https://www.indoyard.com").replace(/\/+$/, "");
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -11,9 +17,7 @@ module.exports = async function handler(req, res) {
 
   const urls = [
     { loc: `${site}/`, priority: "1.0" },
-    { loc: `${site}/properties-in-baner`, priority: "0.9" },
-    { loc: `${site}/properties-in-hinjewadi`, priority: "0.9" },
-    { loc: `${site}/properties-in-wakad`, priority: "0.9" }
+    ...AREA_SLUGS.map(a => ({ loc: `${site}/properties-in-${a}`, priority: "0.9" }))
   ];
 
   try {
