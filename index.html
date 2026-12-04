@@ -1134,8 +1134,18 @@ function filterSummary(f){f=f||{};const parts=[];
   parts.push(f.locality||"All areas");if(f.min_price)parts.push("from "+amt(f.min_price));if(f.max_price)parts.push("up to "+amt(f.max_price));return parts.join(" · ")}
 
 const AREA_INTRO={
+  Aundh:"Aundh is an established west Pune neighbourhood close to Baner, University Road and the Mumbai–Bangalore highway, with good schools, markets and a strong rental demand.",
+  Balewadi:"Balewadi sits next to Baner on the Mumbai–Bangalore highway. It is known for Balewadi High Street and has quick access to Hinjewadi and the city.",
   Baner:"Baner is one of west Pune's most popular neighbourhoods, close to Balewadi, Aundh and the Mumbai–Bangalore highway, with an easy drive to Hinjewadi.",
+  Bavdhan:"Bavdhan is a green west Pune locality near Chandni Chowk and the highway, close to Kothrud, Baner and Hinjewadi.",
+  Hadapsar:"Hadapsar is a large east Pune hub on the Pune–Solapur road, home to Magarpatta City, with a wide mix of apartments, offices and industrial spaces.",
   Hinjewadi:"Hinjewadi is home to the Rajiv Gandhi Infotech Park, so homes and workspaces here stay in steady demand from IT professionals and companies.",
+  "Kalyani Nagar":"Kalyani Nagar is a premium east Pune neighbourhood near Viman Nagar, Koregaon Park and the airport, popular for upscale homes and offices.",
+  Kharadi:"Kharadi is a fast-growing east Pune IT hub along the Pune–Nagar road, close to EON IT Park and Viman Nagar.",
+  Kothrud:"Kothrud is a well-established west Pune residential area with good schools, markets and quick access to the city centre.",
+  "Pimpri Chinchwad":"Pimpri Chinchwad is Pune's twin industrial city, with large MIDC areas, established housing and good road and rail links.",
+  "Viman Nagar":"Viman Nagar is a popular east Pune area next to the airport, close to Kalyani Nagar and Kharadi, with offices, shops and rental homes.",
+  Wagholi:"Wagholi lies on the Pune–Nagar road in east Pune, popular with homebuyers for its newer societies and relatively affordable prices.",
   Wakad:"Wakad sits between Hinjewadi and the Mumbai–Bangalore highway, and is popular with IT professionals and families for its connectivity and wide choice of societies."
 };
 function makePage(f,what,whatPlural){
