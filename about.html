@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>About Indoyards | Discounted Properties Across Pune</title>
+  <meta name="description" content="Learn about Indoyards, a Pune property platform helping people discover discounted flats, homes, offices and shops for sale and rent.">
+
+  <link rel="canonical" href="https://www.indoyard.com/about">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Indoyards">
+  <meta property="og:title" content="About Indoyards | Discounted Properties Across Pune">
+  <meta property="og:description" content="Discover how Indoyards helps people explore residential and commercial property deals across Pune.">
+  <meta property="og:url" content="https://www.indoyard.com/about">
+  <meta property="og:image" content="https://www.indoyard.com/about-indoyards.jpg.jpg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About Indoyards">
+  <meta name="twitter:description" content="Learn about Indoyards and discover property deals across Pune.">
+  <meta name="twitter:image" content="https://www.indoyard.com/about-indoyards.jpg.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #F3F5F1;
+      --surface: #FFFFFF;
+      --line: #D8DDD5;
+      --fg: #15201C;
+      --muted: #52605A;
+      --accent: #0B6E66;
+      --accent-hover: #085953;
+      --accent-soft: #E0F0EC;
+      --display: "Bricolage Grotesque", sans-serif;
+      --body: "Figtree", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo img {
+      width: auto;
+      height: 62px;
+    }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .header-links a {
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .header-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background .2s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 20px;
+      text-align: center;
+      background: var(--accent-soft);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--display);
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+
+    .hero h1 {
+      max-width: 850px;
+      margin: 0 auto 18px;
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    /* Introduction */
+    .intro {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+
+    .intro h2 {
+      margin: 0 0 16px;
+      font-size: clamp(27px, 3vw, 36px);
+    }
+
+    .intro p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    /* Two-column content */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      padding: 35px 0 75px;
+    }
+
+    .about-image {
+      min-height: 420px;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #DCE7E2;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+    }
+
+    .about-content h2 {
+      margin: 0 0 14px;
+      font-size: 32px;
+    }
+
+    .about-content h3 {
+      margin: 25px 0 8px;
+      font-size: 23px;
+    }
+
+    .about-content h4 {
+      margin: 20px 0 7px;
+      font-size: 19px;
+    }
+
+    .about-content h5 {
+      margin: 18px 0 6px;
+      font-size: 16px;
+    }
+
+    .about-content p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    /* Closing section */
+    .closing {
+      padding: 55px 24px;
+      margin-bottom: 65px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .closing h6 {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: 22px;
+    }
+
+    .closing p {
+      max-width: 760px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 25px 0;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 760px) {
+      .wrap {
+        width: min(100% - 32px, 600px);
+      }
+
+      .header-inner {
+        min-height: auto;
+        padding: 10px 0;
+      }
+
+      .logo img {
+        height: 52px;
+      }
+
+      .header-links {
+        gap: 12px;
+        font-size: 14px;
+      }
+
+      .hero {
+        padding: 55px 16px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .intro {
+        padding: 48px 0 28px;
+        text-align: left;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 20px 0 55px;
+      }
+
+      .about-image,
+      .about-image img {
+        min-height: 280px;
+        max-height: 380px;
+      }
+
+      .about-content h2 {
+        font-size: 28px;
+      }
+
+      .closing {
+        padding: 38px 20px;
+        margin-bottom: 45px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .header-links {
+        gap: 9px;
+        font-size: 13px;
+      }
+
+      .header-links .btn {
+        padding: 0 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+
+      <a class="logo" href="/" aria-label="Indoyards homepage">
+        <img src="/logo.png.png" alt="Indoyards">
+      </a>
+
+      <nav class="header-links" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="tel:+918180053763">Call us</a>
+        <a class="btn" href="/">Explore properties</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero section -->
+    <section class="hero">
+      <span class="eyebrow">Get to know us</span>
+
+      <h1>Making Property Deals More Accessible Across Pune</h1>
+
+      <p>
+        At Indoyards, we make it easier to discover residential and
+        commercial properties with attractive deal prices across Pune.
+      </p>
+    </section>
+
+    <!-- Introduction -->
+    <section class="wrap">
+      <div class="intro">
+
+        <h2>Welcome to Indoyards</h2>
+
+        <p>
+          Finding the right property is an important decision.
+          Whether you are looking for a home, an office, a shop
+          or another property, understanding the price and
+          available options matters.
+        </p>
+
+        <p>
+          Indoyards is a Pune-focused property platform where
+          people can explore flats, homes, offices and shops
+          listed for sale or rent. Our aim is to make property
+          discovery clearer by showing the normal listed price
+          alongside the Indoyards deal price wherever the
+          information is provided.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- Image and content section -->
+    <section class="wrap">
+      <div class="about-grid">
+
+        <div class="about-image">
+          <img
+            src="/about-indoyards.jpg.jpg"
+            alt="Residential property in Pune"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="about-content">
+
+          <h2>What We Do at Indoyards</h2>
+
+          <p>
+            We bring property options together in one place so
+            that people searching in Pune can explore available
+            deals without having to browse multiple disconnected
+            sources.
+          </p>
+
+          <h3>Discover Properties Across Pune</h3>
+
+          <p>
+            Explore residential and commercial property options
+            in different parts of Pune. Search for properties
+            that match your preferred location, budget and
+            requirements.
+          </p>
+
+          <h4>Residential and Commercial Options</h4>
+
+          <p>
+            From flats and homes to offices, shops and other
+            commercial spaces, Indoyards helps visitors browse
+            different types of property opportunities.
+          </p>
+
+          <h5>Clearer Price Comparisons</h5>
+
+          <p>
+            Where listing information is available, we display
+            the normal price and the Indoyards deal price together.
+            This helps visitors understand the advertised price
+            difference while evaluating a property.
+          </p>
+
+          <h3>Working with Property Owners and Builders</h3>
+
+          <p>
+            Property owners and builders can submit their
+            properties for consideration. Our team reviews
+            submitted listings before they are published
+            on the platform.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Final section -->
+    <section class="wrap">
+      <div class="closing">
+
+        <h6>Our Approach to Property Discovery</h6>
+
+        <p>
+          We want property discovery to feel simpler, more
+          transparent and more convenient. Indoyards brings
+          property options and deal-price information together
+          to help people take the next step in their property
+          search with greater clarity.
+        </p>
+
+        <a class="btn" href="/">
+          Explore Properties in Pune
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+
+      <span>
+        © <span id="year"></span> Indoyards. All rights reserved.
+      </span>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="/about">About Us</a>
+        <a href="tel:+918180053763">Contact</a>
+      </nav>
+
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
