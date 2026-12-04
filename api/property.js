@@ -24,6 +24,27 @@ function setMeta(html, name, content) {
     : html.replace(/<\/head>/i, `  ${tag}\n</head>`);
 }
 
+function setPropertyMeta(html, property, content) {
+  const tag = `<meta property="${property}" content="${escapeHtml(content)}">`;
+  const pattern = new RegExp(
+    `<meta\\b(?=[^>]*\\bproperty=["']${property}["'])[^>]*>`,
+    "i"
+  );
+
+  return pattern.test(html)
+    ? html.replace(pattern, tag)
+    : html.replace(/<\/head>/i, `  ${tag}\n</head>`);
+}
+
+function removeSample(value) {
+  return String(value ?? "")
+    .replace(/\bsample\b/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+
+
 module.exports = async function handler(req, res) {
   const slug = String(req.query.slug || "");
 
