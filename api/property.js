@@ -125,6 +125,23 @@ html = html.replace(
 );
 
 html = setMeta(html, "description", description);
+// Open Graph tags
+html = setPropertyMeta(html, "og:title", title);
+html = setPropertyMeta(html, "og:description", description);
+html = setPropertyMeta(html, "og:url", canonical);
+html = setPropertyMeta(html, "og:type", "website");
+
+// Twitter tags
+html = setMeta(html, "twitter:card", "summary_large_image");
+html = setMeta(html, "twitter:title", title);
+html = setMeta(html, "twitter:description", description);
+html = setMeta(html, "twitter:url", canonical);
+
+// Remove meta keywords from property pages
+html = html.replace(
+  /<meta\b(?=[^>]*\bname=["']keywords["'])[^>]*>\s*/gi,
+  ""
+);
 
     const canonicalTag =
       `<link rel="canonical" href="${escapeHtml(canonical)}">`;
