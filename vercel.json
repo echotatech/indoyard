@@ -29,6 +29,14 @@
   "destination": "/contact.html"
 },
     {
+  "source": "/privacy",
+  "destination": "/privacy.html"
+},
+{
+  "source": "/privacy/",
+  "destination": "/privacy.html"
+},
+    {
       "source": "/property/:slug",
       "destination": "/api/property?slug=:slug"
     },
