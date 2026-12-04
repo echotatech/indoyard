@@ -1,14 +1,56 @@
 const { readFileSync } = require("node:fs");
 const path = require("node:path");
 
+// To add a new area later: add one entry here, one line in vercel.json,
+// one line in api/sitemap.js, and the name in CONFIG.LOCALITIES in index.html.
 const AREAS = {
+  aundh: {
+    name: "Aundh",
+    blurb: "Aundh is an established west Pune neighbourhood close to Baner, University Road and the Mumbai–Bangalore highway."
+  },
+  balewadi: {
+    name: "Balewadi",
+    blurb: "Balewadi sits next to Baner on the Mumbai–Bangalore highway, known for Balewadi High Street and quick access to Hinjewadi."
+  },
   baner: {
     name: "Baner",
     blurb: "Baner is one of west Pune's most popular neighbourhoods, close to Balewadi, Aundh and the Mumbai–Bangalore highway."
   },
+  bavdhan: {
+    name: "Bavdhan",
+    blurb: "Bavdhan is a green west Pune locality near Chandni Chowk and the highway, close to Kothrud, Baner and Hinjewadi."
+  },
+  hadapsar: {
+    name: "Hadapsar",
+    blurb: "Hadapsar is a large east Pune hub on the Pune–Solapur road, home to Magarpatta City, with apartments, offices and industrial spaces."
+  },
   hinjewadi: {
     name: "Hinjewadi",
     blurb: "Hinjewadi is home to the Rajiv Gandhi Infotech Park, with steady demand for homes and workspaces."
+  },
+  "kalyani-nagar": {
+    name: "Kalyani Nagar",
+    blurb: "Kalyani Nagar is a premium east Pune neighbourhood near Viman Nagar, Koregaon Park and the airport."
+  },
+  kharadi: {
+    name: "Kharadi",
+    blurb: "Kharadi is a fast-growing east Pune IT hub along the Pune–Nagar road, close to EON IT Park and Viman Nagar."
+  },
+  kothrud: {
+    name: "Kothrud",
+    blurb: "Kothrud is a well-established west Pune residential area with good schools, markets and quick access to the city centre."
+  },
+  "pimpri-chinchwad": {
+    name: "Pimpri Chinchwad",
+    blurb: "Pimpri Chinchwad is Pune's twin industrial city, with large MIDC areas, established housing and good road and rail links."
+  },
+  "viman-nagar": {
+    name: "Viman Nagar",
+    blurb: "Viman Nagar is a popular east Pune area next to the airport, close to Kalyani Nagar and Kharadi, with offices and rental homes."
+  },
+  wagholi: {
+    name: "Wagholi",
+    blurb: "Wagholi lies on the Pune–Nagar road in east Pune, popular with homebuyers for newer societies and relatively affordable prices."
   },
   wakad: {
     name: "Wakad",
@@ -32,7 +74,7 @@ function setMeta(html, name, content) {
 
 module.exports = async function handler(req, res) {
   const key = String(req.query.area || "").toLowerCase();
-  const area = AREAS[key];
+  const area = Object.prototype.hasOwnProperty.call(AREAS, key) ? AREAS[key] : null;
 
   if (!area) return res.status(404).send("Page not found");
 
