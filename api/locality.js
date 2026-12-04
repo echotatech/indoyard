@@ -36,6 +36,14 @@ const AREAS = {
     name: "Kharadi",
     blurb: "Kharadi is a fast-growing east Pune IT hub along the Pune–Nagar road, close to EON IT Park and Viman Nagar."
   },
+  kondhwa: {
+    name: "Kondhwa",
+    blurb: "Kondhwa is a large south-east Pune locality near NIBM Road, Undri and Hadapsar, with a wide range of apartments."
+  },
+  "koregaon-park": {
+    name: "Koregaon Park",
+    blurb: "Koregaon Park is one of Pune's most upscale neighbourhoods, known for cafes, premium homes and offices, close to Kalyani Nagar."
+  },
   kothrud: {
     name: "Kothrud",
     blurb: "Kothrud is a well-established west Pune residential area with good schools, markets and quick access to the city centre."
@@ -43,6 +51,18 @@ const AREAS = {
   "pimpri-chinchwad": {
     name: "Pimpri Chinchwad",
     blurb: "Pimpri Chinchwad is Pune's twin industrial city, with large MIDC areas, established housing and good road and rail links."
+  },
+  ravet: {
+    name: "Ravet",
+    blurb: "Ravet is a fast-growing Pimpri Chinchwad locality close to Wakad and Hinjewadi, with newer societies and highway access."
+  },
+  shivajinagar: {
+    name: "Shivajinagar",
+    blurb: "Shivajinagar is a central Pune hub with offices, courts, colleges and shopping streets, well connected by road, rail and metro."
+  },
+  undri: {
+    name: "Undri",
+    blurb: "Undri is a growing south-east Pune locality near Kondhwa and NIBM Road, with newer societies and a calmer feel."
   },
   "viman-nagar": {
     name: "Viman Nagar",
@@ -55,6 +75,10 @@ const AREAS = {
   wakad: {
     name: "Wakad",
     blurb: "Wakad sits between Hinjewadi and the Mumbai–Bangalore highway, popular with IT professionals and families."
+  },
+  yerawada: {
+    name: "Yerawada",
+    blurb: "Yerawada is a well-connected north-east Pune area near the airport, Kalyani Nagar and Viman Nagar, with homes, offices and shops."
   }
 };
 
