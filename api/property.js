@@ -142,7 +142,12 @@ html = html.replace(
   /<meta\b(?=[^>]*\bname=["']keywords["'])[^>]*>\s*/gi,
   ""
 );
-
+// Set property-specific H1
+html = html.replace(
+  /(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/i,
+  (match, openingTag, closingTag) =>
+    `${openingTag}${escapeHtml(propertyHeading)}${closingTag}`
+);
     const canonicalTag =
       `<link rel="canonical" href="${escapeHtml(canonical)}">`;
 
