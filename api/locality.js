@@ -127,6 +127,18 @@ module.exports = async function handler(req, res) {
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
   html = setMeta(html, "description", description.slice(0, 170));
+  html = setPropertyMeta(html, "og:title", `Properties in ${area.name}, Pune | Indoyards`);
+  html = setPropertyMeta(html, "og:description", description.slice(0, 170));
+  html = setPropertyMeta(html, "og:url", canonical);
+  html = setPropertyMeta(html, "og:type", "website");
+ 
+
+const localityH1 = `Properties in ${area.name}, Pune`;
+
+html = html.replace(
+  /(<h1\b[^>]*\bid=["']listTitle["'][^>]*>)[\s\S]*?(<\/h1>)/i,
+  `$1${escapeHtml(localityH1)}$2`
+);
 
   const canonicalTag = `<link rel="canonical" href="${escapeHtml(canonical)}">`;
   html = /<link\s+rel=["']canonical["'][^>]*>/i.test(html)
