@@ -48,7 +48,7 @@ const AREAS = {
     name: "Kothrud",
     blurb: ""
   },
-  pimple-saudagar: {
+  "pimple-saudagar": {
     name: "Pimple Saudagar",
     blurb: ""
   },
@@ -85,7 +85,6 @@ const AREAS = {
     blurb: ""
   }
 };
-
 
 function escapeHtml(v) {
   return String(v ?? "").replace(/[&<>"']/g, ch => ({
@@ -133,4 +132,3 @@ module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "public, max-age=0, s-maxage=300");
   return res.status(200).send(html);
 };
-  
