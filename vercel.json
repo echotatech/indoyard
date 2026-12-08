@@ -94,6 +94,10 @@
       "destination": "/api/locality?area=kothrud"
     },
     {
+      "source": "/properties-in-pimple-saudagar",
+      "destination": "/api/locality?area=pimple-saudagar"
+    },
+    {
       "source": "/properties-in-pimpri-chinchwad",
       "destination": "/api/locality?area=pimpri-chinchwad"
     },
