@@ -48,6 +48,10 @@ const AREAS = {
     name: "Kothrud",
     blurb: ""
   },
+  pimple-saudagar: {
+    name: "Pimple Saudagar",
+    blurb: ""
+  },
   "pimpri-chinchwad": {
     name: "Pimpri Chinchwad",
     blurb: ""
@@ -82,6 +86,7 @@ const AREAS = {
   }
 };
 
+
 function escapeHtml(v) {
   return String(v ?? "").replace(/[&<>"']/g, ch => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -95,19 +100,6 @@ function setMeta(html, name, content) {
     ? html.replace(pattern, tag)
     : html.replace(/<\/head>/i, `  ${tag}\n</head>`);
 }
-
-function setPropertyMeta(html, property, content) {
-  const tag = `<meta property="${property}" content="${escapeHtml(content)}">`;
-  const pattern = new RegExp(
-    `<meta\\s+property=["']${property}["'][^>]*>`,
-    "i"
-  );
-
-  return pattern.test(html)
-    ? html.replace(pattern, tag)
-    : html.replace(/<\/head>/i, `  ${tag}\n</head>`);
-}
-
 
 module.exports = async function handler(req, res) {
   const key = String(req.query.area || "").toLowerCase();
@@ -127,29 +119,6 @@ module.exports = async function handler(req, res) {
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
   html = setMeta(html, "description", description.slice(0, 170));
-  html = setMeta(
-  html,
-  "twitter:title",
-  `Properties in ${area.name}, Pune | Indoyards`
-);
-
-html = setMeta(
-  html,
-  "twitter:description",
-  description.slice(0, 170)
-);
-  html = setPropertyMeta(html, "og:title", `Properties in ${area.name}, Pune | Indoyards`);
-  html = setPropertyMeta(html, "og:description", description.slice(0, 170));
-  html = setPropertyMeta(html, "og:url", canonical);
-  html = setPropertyMeta(html, "og:type", "website");
- 
-
-const localityH1 = `Properties in ${area.name}, Pune`;
-
-html = html.replace(
-  /(<h1\b[^>]*\bid=["']listTitle["'][^>]*>)[\s\S]*?(<\/h1>)/i,
-  `$1${escapeHtml(localityH1)}$2`
-);
 
   const canonicalTag = `<link rel="canonical" href="${escapeHtml(canonical)}">`;
   html = /<link\s+rel=["']canonical["'][^>]*>/i.test(html)
@@ -164,3 +133,4 @@ html = html.replace(
   res.setHeader("Cache-Control", "public, max-age=0, s-maxage=300");
   return res.status(200).send(html);
 };
+  
