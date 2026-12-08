@@ -8,8 +8,8 @@ function esc(v) {
 const AREA_SLUGS = [
   "aundh", "balewadi", "baner", "bavdhan", "hadapsar",
   "hinjewadi", "kalyani-nagar", "kharadi", "kondhwa", "koregaon-park",
-  "kothrud", "pimpri-chinchwad", "ravet", "shivajinagar", "undri",
-  "viman-nagar", "wagholi", "wakad", "yerawada"
+  "kothrud", "pimple-saudagar", "pimpri-chinchwad", "ravet", "shivajinagar",
+  "undri", "viman-nagar", "wagholi", "wakad", "yerawada"
 ];
 
 module.exports = async function handler(req, res) {
@@ -17,21 +17,10 @@ module.exports = async function handler(req, res) {
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  
-const urls = [
-  { loc: `${site}/`, priority: "1.0" },
-
-  ...AREA_SLUGS.map(a => ({
-    loc: `${site}/properties-in-${a}`,
-    priority: "0.9"
-  })),
-
-  { loc: `${site}/about`, priority: "0.5" },
-  { loc: `${site}/contact`, priority: "0.5" },
-  { loc: `${site}/privacy`, priority: "0.3" },
-  { loc: `${site}/terms`, priority: "0.3" }
-];
-
+  const urls = [
+    { loc: `${site}/`, priority: "1.0" },
+    ...AREA_SLUGS.map(a => ({ loc: `${site}/properties-in-${a}`, priority: "0.9" }))
+  ];
 
   try {
     if (base && key) {
