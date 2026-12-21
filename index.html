@@ -1785,6 +1785,235 @@ function rpInit(){
   });
   if(!rpSuppressed())rpSchedule(RP_DELAY);
 }
+
+
+/* ---------- individual property listing enquiry popup ---------- */
+
+const LP_KEY = "iy_listing_popup_session";
+let lpTimer = null;
+let lpPrevFocus = null;
+let lpProperty = null;
+
+function lpDigits(value) {
+  let digits = String(value || "").replace(/\D/g, "");
+  if (digits.length > 10 && digits.startsWith("91")) {
+    digits = digits.slice(2);
+  }
+  return digits.slice(0, 10);
+}
+
+function lpWasShown() {
+  try {
+    return sessionStorage.getItem(LP_KEY) === "1";
+  } catch (e) {
+    return false;
+  }
+}
+
+function lpRemember() {
+  try {
+    sessionStorage.setItem(LP_KEY, "1");
+  } catch (e) {}
+}
+
+function lpOpen() {
+  const box = $("lp");
+  if (!box || !box.hidden || !lpProperty || lpWasShown()) return;
+
+  $("lp-form").hidden = false;
+  $("lp-thanks").hidden = true;
+  $("lp-err").textContent = "";
+  $("lp-name").value = contact.name || "";
+  $("lp-phone").value = contact.phone || "";
+  $("lp-website").value = "";
+
+  lpPrevFocus = document.activeElement;
+  box.hidden = false;
+  document.body.style.overflow = "hidden";
+  box.querySelector(".lp-card").focus();
+}
+
+function lpClose(remember = true) {
+  const box = $("lp");
+  if (!box || box.hidden) return;
+
+  box.hidden = true;
+  document.body.style.overflow = "";
+
+  if (remember) lpRemember();
+
+  if (lpPrevFocus && lpPrevFocus.focus) {
+    try {
+      lpPrevFocus.focus();
+    } catch (e) {}
+  }
+}
+
+function lpSchedule(property) {
+  clearTimeout(lpTimer);
+  lpProperty = property;
+
+  if (!property || lpWasShown()) return;
+
+  lpTimer = setTimeout(() => {
+    const box = $("lp");
+    if (!box || lpWasShown()) return;
+
+    const active = document.activeElement;
+    const typing = active &&
+      /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName);
+
+    // Don't interrupt a visitor who is already filling in another form.
+    if (typing) {
+      lpScheduleAgain();
+      return;
+    }
+
+    lpOpen();
+  }, 10000);
+}
+
+function lpScheduleAgain() {
+  clearTimeout(lpTimer);
+  lpTimer = setTimeout(() => {
+    if (!lpProperty || lpWasShown()) return;
+
+    const active = document.activeElement;
+    const typing = active &&
+      /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName);
+
+    if (typing) {
+      lpScheduleAgain();
+    } else {
+      lpOpen();
+    }
+  }, 5000);
+}
+
+async function lpSubmit(e) {
+  e.preventDefault();
+
+  const err = $("lp-err");
+  err.textContent = "";
+
+  const name = $("lp-name").value.trim();
+  const phone = lpDigits($("lp-phone").value);
+  const website = $("lp-website").value;
+
+  if (name.length < 2) {
+    err.textContent = "Enter your name.";
+    return;
+  }
+
+  if (!validPhone(phone)) {
+    err.textContent = "Enter a valid 10-digit WhatsApp number.";
+    return;
+  }
+
+  if (!lpProperty) {
+    err.textContent = "Property details could not be found. Please refresh the page.";
+    return;
+  }
+
+  const btn = $("lp-submit");
+  btn.disabled = true;
+  btn.textContent = "Sending…";
+
+  try {
+    const response = await fetch("/api/listing-enquiry", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        name,
+        phone,
+        title: lpProperty.title,
+        page: location.href,
+        website
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("Enquiry could not be sent.");
+    }
+
+    contact = {
+      ...contact,
+      name,
+      phone
+    };
+    save("iy_contact", contact);
+
+    lpRemember();
+
+    $("lp-form").hidden = true;
+    $("lp-thanks").hidden = false;
+    $("lp-done").focus();
+
+  } catch (error) {
+    err.textContent =
+      "Couldn't send right now. Please try again, or call / WhatsApp +91 " +
+      fmtPhone(CONFIG.CONTACT_PHONE) + ".";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Get listing details";
+  }
+}
+
+function lpInit() {
+  const box = $("lp");
+  if (!box) return;
+
+  $("lp-form").addEventListener("submit", lpSubmit);
+
+  $("lp-close").addEventListener("click", () => lpClose());
+  $("lp-later").addEventListener("click", () => lpClose());
+  $("lp-done").addEventListener("click", () => lpClose());
+
+  $("lp-phone").addEventListener("input", e => {
+    e.target.value = lpDigits(e.target.value);
+  });
+
+  box.addEventListener("click", e => {
+    if (e.target === box) lpClose();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (box.hidden) return;
+
+    if (e.key === "Escape") {
+      lpClose();
+      return;
+    }
+
+    if (e.key !== "Tab") return;
+
+    const fields = [
+      ...box.querySelectorAll("button,input,a[href]")
+    ].filter(el =>
+      !el.disabled &&
+      !el.closest("[hidden]") &&
+      el.tabIndex >= 0
+    );
+
+    if (!fields.length) return;
+
+    const first = fields[0];
+    const last = fields[fields.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+}
+
+lpInit();
+  
 /* ---------- start ---------- */
 $("tagline").textContent=CONFIG.TAGLINE;
 $("phoneText").textContent="+91 "+fmtPhone(CONFIG.CONTACT_PHONE);
