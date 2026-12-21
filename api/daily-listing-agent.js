@@ -154,7 +154,16 @@ Allowed category values: residential, commercial, other.
     }
 
     const aiData = await aiResponse.json();
-    const result = extractJson(aiData.output_text);
+    const message = (aiData.output || []).find(
+  item => item.type === "message"
+);
+
+const outputText = (message?.content || [])
+  .filter(item => item.type === "output_text")
+  .map(item => item.text)
+  .join("\n");
+
+const result = extractJson(outputText);
     const listings = Array.isArray(result.listings)
       ? result.listings
       : [];
