@@ -638,6 +638,64 @@ footer .footlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220p
   </div>
 </footer>
 
+<!-- Individual property enquiry popup -->
+<div class="lp-overlay" id="lp" hidden>
+  <div class="lp-card" role="dialog" aria-modal="true"
+       aria-labelledby="lp-title" tabindex="-1">
+
+    <button type="button" class="lp-x" id="lp-close"
+            aria-label="Close">&times;</button>
+
+    <div class="lp-top">
+      <span class="rp-pill">Mehenga Property, Saste Daam!</span>
+      <h2 id="lp-title">Need details of this listing?</h2>
+      <p>Share your name and WhatsApp number. Our team will contact you with the details.</p>
+    </div>
+
+    <form class="lp-body" id="lp-form" novalidate>
+      <label class="field">
+        <span>Your name</span>
+        <input id="lp-name" type="text" autocomplete="name"
+               maxlength="80" placeholder="Enter your name" required>
+      </label>
+
+      <label class="field">
+        <span>WhatsApp number</span>
+        <span class="phone">
+          <span>+91</span>
+          <input id="lp-phone" type="tel" inputmode="numeric"
+                 maxlength="10" autocomplete="tel-national"
+                 placeholder="10-digit mobile number" required>
+        </span>
+      </label>
+
+      <!-- Hidden bot-trap field -->
+      <input id="lp-website" type="text" tabindex="-1"
+             autocomplete="off" aria-hidden="true"
+             style="position:absolute;left:-9999px">
+
+      <p class="err" id="lp-err" role="alert"></p>
+
+      <button class="btn" type="submit" id="lp-submit">
+        Get listing details
+      </button>
+
+      <button class="linkbtn" type="button" id="lp-later">
+        Maybe later
+      </button>
+    </form>
+
+    <div class="lp-body lp-ok" id="lp-thanks" hidden>
+      <h3>Thank you!</h3>
+      <p>We've received your enquiry. The Indoyards team will contact you on WhatsApp shortly.</p>
+      <button class="btn" type="button" id="lp-done">
+        Continue viewing property
+      </button>
+    </div>
+
+  </div>
+</div>
+
 <!-- "Submit your requirement" popup -->
 <div class="rp-overlay" id="rp" hidden>
   <div class="rp-card" role="dialog" aria-modal="true" aria-labelledby="rp-title" aria-describedby="rp-sub" tabindex="-1">
