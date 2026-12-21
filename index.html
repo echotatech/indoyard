@@ -2073,9 +2073,12 @@ refreshProps().then(() => {
   S.sel = property.id;
   S.img = 0;
 
-  showView("deals");
+    showView("deals");
   $("v-deals").classList.add("property-page");
   renderDeals();
+
+  // Show the listing enquiry popup only on this individual property page.
+  lpSchedule(property);
 });
 
 loadFooter();
