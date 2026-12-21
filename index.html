@@ -335,6 +335,116 @@ footer .footlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220p
   font: inherit;
 }
 
+/* Individual property listing enquiry popup */
+.lp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(12, 24, 20, .66);
+  backdrop-filter: blur(4px);
+}
+
+.lp-overlay[hidden] {
+  display: none !important;
+}
+
+.lp-card {
+  position: relative;
+  width: min(100%, 440px);
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .24);
+  outline: none;
+}
+
+.lp-top {
+  padding: 28px 26px 20px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.lp-top h2 {
+  margin: 16px 0 8px;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.lp-top p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.lp-x {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.85);
+  color: var(--fg);
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.lp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 24px 26px 26px;
+}
+
+.lp-body .btn {
+  width: 100%;
+}
+
+.lp-body .linkbtn {
+  align-self: center;
+}
+
+.lp-ok {
+  text-align: center;
+}
+
+.lp-ok h3 {
+  margin: 0;
+  font-size: 23px;
+}
+
+.lp-ok p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .lp-overlay {
+    padding: 12px;
+  }
+
+  .lp-top {
+    padding: 26px 20px 18px;
+  }
+
+  .lp-body {
+    padding: 20px;
+  }
+
+  .lp-top h2 {
+    font-size: 22px;
+  }
+}
+
 /* Footer columns layout */
 .footer-columns {
   display: grid;
