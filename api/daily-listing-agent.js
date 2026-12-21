@@ -140,10 +140,7 @@ Allowed category values: residential, commercial, other.
           }],
           tool_choice: "required",
           max_tool_calls: 8,
-          input: prompt,
-          text: {
-            format: { type: "json_object" }
-          }
+          input: prompt
         })
       }
     );
