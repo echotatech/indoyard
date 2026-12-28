@@ -42,6 +42,32 @@ function removeSample(value) {
     .trim();
 }
 
+function replaceElementContent(html, id, content) {
+  const escapedId = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  const pattern = new RegExp(
+    `(<([a-z][a-z0-9:-]*)\\b(?=[^>]*\\bid=["']${escapedId}["'])[^>]*>)[\\s\\S]*?(</\\2>)`,
+    "i"
+  );
+
+  return html.replace(
+    pattern,
+    (match, openingTag, tagName, closingTag) =>
+      `${openingTag}${content}${closingTag}`
+  );
+}
+
+function formatPropertyPrice(value) {
+  const amount = Number(value);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    return "Price on request";
+  }
+
+  return `₹${Math.round(amount).toLocaleString("en-IN")}`;
+}
+
+
 // Old URLs redirect to these new rental URLs.
 const REDIRECTS = {
   "2-bhk-1250-sq-ft-flat-apartment-for-rent-in-kanchan-gauri-kothrud-for-sale-in-ko-c7d294":
