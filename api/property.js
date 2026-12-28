@@ -1,4 +1,3 @@
-
 const { readFileSync } = require("node:fs");
 const path = require("node:path");
 
@@ -43,7 +42,31 @@ function removeSample(value) {
     .trim();
 }
 
+// Old URLs redirect to these new rental URLs.
+const REDIRECTS = {
+  "2-bhk-1250-sq-ft-flat-apartment-for-rent-in-kanchan-gauri-kothrud-for-sale-in-ko-c7d294":
+    "2-bhk-flat-for-rent-kanchan-gauri-kothrud",
 
+  "2600-sq-ft-hotel-restaurant-for-rent-in-viman-nagar-pune-for-sale-in-viman-nagar-4fdaad":
+    "hotel-restaurant-for-rent-viman-nagar-pune"
+};
+
+// SEO details for the two migrated properties.
+const SEO_OVERRIDES = {
+  "2-bhk-flat-for-rent-kanchan-gauri-kothrud": {
+    heading: "2 BHK Flat for Rent in Kanchan Gauri, Kothrud",
+    title: "2 BHK Flat for Rent in Kanchan Gauri, Kothrud | Indoyards",
+    description:
+      "Explore this Kothrud 2 BHK rental in Kanchan Gauri. View verified carpet area, monthly rent and availability."
+  },
+
+  "hotel-restaurant-for-rent-viman-nagar-pune": {
+    heading: "Hotel and Restaurant for Rent in Viman Nagar, Pune",
+    title: "Hotel and Restaurant for Rent in Viman Nagar, Pune | Indoyards",
+    description:
+      "Explore a hotel and restaurant space for rent in Viman Nagar, Pune. View verified carpet area, monthly rent and availability."
+  }
+};
 
 module.exports = async function handler(req, res) {
   const slug = String(req.query.slug || "");
@@ -52,10 +75,9 @@ module.exports = async function handler(req, res) {
     return res.status(400).send("Invalid property URL");
   }
 
-  const supabaseUrl =
-  process.env.NEXT_PUBLIC_SUPABASE_URL;
-const anonKey =
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
   const siteUrl = (
     process.env.SITE_URL || "https://www.indoyard.com"
   ).replace(/\/+$/, "");
@@ -65,25 +87,44 @@ const anonKey =
   }
 
   try {
-    const apiUrl = new URL("/rest/v1/properties", supabaseUrl);
-    apiUrl.searchParams.set("select", "*");
-    apiUrl.searchParams.set("slug", `eq.${slug}`);
-    apiUrl.searchParams.set("status", "eq.approved");
-    apiUrl.searchParams.set("limit", "1");
+    async function getProperty(propertySlug) {
+      const apiUrl = new URL("/rest/v1/properties", supabaseUrl);
+      apiUrl.searchParams.set("select", "*");
+      apiUrl.searchParams.set("slug", `eq.${propertySlug}`);
+      apiUrl.searchParams.set("status", "eq.approved");
+      apiUrl.searchParams.set("limit", "1");
 
-    const response = await fetch(apiUrl, {
-      headers: {
-        apikey: anonKey,
-        Authorization: `Bearer ${anonKey}`
+      const response = await fetch(apiUrl, {
+        headers: {
+          apikey: anonKey,
+          Authorization: `Bearer ${anonKey}`
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error("Could not retrieve property");
       }
-    });
 
-    if (!response.ok) {
-      throw new Error("Could not retrieve property");
+      const properties = await response.json();
+      return properties[0] || null;
     }
 
-    const properties = await response.json();
-    const property = properties[0];
+    // Redirect only when the new approved property record exists.
+    // Until then, the old URL continues serving its existing record.
+    const newSlug = REDIRECTS[slug];
+
+    if (newSlug) {
+      const newProperty = await getProperty(newSlug);
+
+      if (newProperty) {
+        return res.redirect(
+          308,
+          `${siteUrl}/property/${newSlug}`
+        );
+      }
+    }
+
+    const property = await getProperty(slug);
 
     if (!property) {
       return res.status(404).send("Property not found");
@@ -97,57 +138,69 @@ const anonKey =
       return res.status(404).send("Property is no longer available");
     }
 
+    const seoOverride = SEO_OVERRIDES[slug];
+
     const propertyName = removeSample(
-  property.title || property.property_name || "Property"
-);
+      property.title || property.property_name || "Property"
+    );
 
-const propertyHeading = removeSample(
-  `${propertyName} in ${property.locality || "Pune"}, Pune`
-);
+    const propertyHeading = seoOverride
+      ? seoOverride.heading
+      : removeSample(
+          `${propertyName} in ${property.locality || "Pune"}, Pune`
+        );
 
-const fallbackTitle = `${propertyHeading} | Indoyards`;
+    const fallbackTitle = `${propertyHeading} | Indoyards`;
 
-const title = removeSample(property.seo_title || fallbackTitle);
+    const title = seoOverride
+      ? seoOverride.title
+      : removeSample(property.seo_title || fallbackTitle);
 
-const description = removeSample(
-  property.seo_description ||
-  `${propertyHeading}. View pricing, amenities and property details on Indoyards.`
-).slice(0, 170);
+    const description = seoOverride
+      ? seoOverride.description
+      : removeSample(
+          property.seo_description ||
+          `${propertyHeading}. View pricing, amenities and property details on Indoyards.`
+        ).slice(0, 170);
 
-const canonical = `${siteUrl}/property/${slug}`;
+    const canonical = `${siteUrl}/property/${slug}`;
 
-const htmlPath = path.join(process.cwd(), "index.html");
-let html = readFileSync(htmlPath, "utf8");
+    const htmlPath = path.join(process.cwd(), "index.html");
+    let html = readFileSync(htmlPath, "utf8");
 
-html = html.replace(
-  /<title>[\s\S]*?<\/title>/i,
-  `<title>${escapeHtml(title)}</title>`
-);
+    html = html.replace(
+      /<title>[\s\S]*?<\/title>/i,
+      `<title>${escapeHtml(title)}</title>`
+    );
 
-html = setMeta(html, "description", description);
-// Open Graph tags
-html = setPropertyMeta(html, "og:title", title);
-html = setPropertyMeta(html, "og:description", description);
-html = setPropertyMeta(html, "og:url", canonical);
-html = setPropertyMeta(html, "og:type", "website");
+    html = setMeta(html, "description", description);
 
-// Twitter tags
-html = setMeta(html, "twitter:card", "summary_large_image");
-html = setMeta(html, "twitter:title", title);
-html = setMeta(html, "twitter:description", description);
-html = setMeta(html, "twitter:url", canonical);
+    // Open Graph tags
+    html = setPropertyMeta(html, "og:title", title);
+    html = setPropertyMeta(html, "og:description", description);
+    html = setPropertyMeta(html, "og:url", canonical);
+    html = setPropertyMeta(html, "og:type", "website");
 
-// Remove meta keywords from property pages
-html = html.replace(
-  /<meta\b(?=[^>]*\bname=["']keywords["'])[^>]*>\s*/gi,
-  ""
-);
-// Set property-specific H1
-html = html.replace(
-  /(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/i,
-  (match, openingTag, closingTag) =>
-    `${openingTag}${escapeHtml(propertyHeading)}${closingTag}`
-);
+    // Twitter tags
+    html = setMeta(html, "twitter:card", "summary_large_image");
+    html = setMeta(html, "twitter:title", title);
+    html = setMeta(html, "twitter:description", description);
+    html = setMeta(html, "twitter:url", canonical);
+
+    // Remove meta keywords from property pages
+    html = html.replace(
+      /<meta\b(?=[^>]*\bname=["']keywords["'])[^>]*>\s*/gi,
+      ""
+    );
+
+    // Set property-specific H1
+    html = html.replace(
+      /(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/i,
+      (match, openingTag, closingTag) =>
+        `${openingTag}${escapeHtml(propertyHeading)}${closingTag}`
+    );
+
+    // Set self-referencing canonical URL
     const canonicalTag =
       `<link rel="canonical" href="${escapeHtml(canonical)}">`;
 
@@ -171,7 +224,9 @@ html = html.replace(
 
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=0, s-maxage=60");
+
     return res.status(200).send(html);
+
   } catch (error) {
     console.error("Property route error:", error);
     return res.status(500).send("Unable to load property");
