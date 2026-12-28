@@ -225,6 +225,62 @@ module.exports = async function handler(req, res) {
       (match, openingTag, closingTag) =>
         `${openingTag}${escapeHtml(propertyHeading)}${closingTag}`
     );
+    
+// Add property information directly to the initial HTML.
+// This makes the details readable even before JavaScript loads.
+const locality = removeSample(property.locality || "");
+const localitySlug = locality
+  .toLowerCase()
+  .trim()
+  .replace(/[^a-z0-9]+/g, "-")
+  .replace(/^-|-$/g, "");
+
+const supportedLocalities = new Set([
+  "aundh", "balewadi", "baner", "bavdhan", "hadapsar",
+  "hinjewadi", "kalyani-nagar", "kharadi", "kondhwa",
+  "koregaon-park", "kothrud", "pimple-saudagar",
+  "pimpri-chinchwad", "ravet", "shivajinagar", "undri",
+  "viman-nagar", "wagholi", "wakad", "yerawada"
+]);
+
+const dealPrice = formatPropertyPrice(property.deal_price);
+const normalPrice = formatPropertyPrice(property.normal_price);
+const priceLabel =
+  property.deal === "lease" ? `${dealPrice} / month` : dealPrice;
+
+const carpetArea = Number(property.carpet_sqft);
+const areaHtml =
+  Number.isFinite(carpetArea) && carpetArea > 0
+    ? `<p><strong>Carpet area:</strong> ${carpetArea.toLocaleString("en-IN")} sq ft</p>`
+    : "";
+
+const description = String(property.description || "").trim();
+const descriptionHtml = description
+  ? escapeHtml(description).replace(/\r?\n/g, "<br>")
+  : "Contact us to learn more about this property.";
+
+const propertyNameHtml = escapeHtml(propertyName);
+const localityHtml = escapeHtml(locality);
+
+const localityLink = supportedLocalities.has(localitySlug)
+  ? `<p><a href="/properties-in-${escapeHtml(localitySlug)}">View more properties in ${localityHtml}, Pune</a></p>`
+  : "";
+
+const serverPropertyContent = `
+  <div class="server-property-content">
+    <h2>${propertyNameHtml}</h2>
+    <p><strong>Location:</strong> ${localityHtml}, Pune</p>
+    <p><strong>Price:</strong> ${escapeHtml(priceLabel)}</p>
+    ${areaHtml}
+    <p><strong>Regular price:</strong> ${escapeHtml(normalPrice)}</p>
+    <h3>About this property</h3>
+    <p>${descriptionHtml}</p>
+    ${localityLink}
+  </div>
+`;
+
+html = replaceElementContent(html, "detail", serverPropertyContent);
+
 
     // Set self-referencing canonical URL
     const canonicalTag =
