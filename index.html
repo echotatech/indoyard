@@ -2054,7 +2054,8 @@ lpInit();
 /* ---------- start ---------- */
 $("tagline").textContent=CONFIG.TAGLINE;
 $("phoneText").textContent="+91 "+fmtPhone(CONFIG.CONTACT_PHONE);
-$("phoneLink").href="https://wa.me/91"+CONFIG.CONTACT_PHONE;$("phoneLink").target="_blank";$("phoneLink").rel="noopener";
+$("phoneLink").href="tel:+91"+CONFIG.CONTACT_PHONE;
+$("whatsappLink").href="https://wa.me/91"+CONFIG.CONTACT_PHONE;
 $("demoBanner").hidden=LIVE;
 $("f-sqft").innerHTML=opts(SQFT,"any");
 $("f-furnish").innerHTML=opts([["any","Any"]].concat(FURNISH.slice(0,5).map(f=>[f,f])),"any");
