@@ -90,6 +90,10 @@
       "destination": "/api/locality?area=kalyani-nagar"
     },
     {
+  "source": "/properties-in-magarpatta",
+  "destination": "/api/locality?area=magarpatta"
+},
+    {
       "source": "/properties-in-kharadi",
       "destination": "/api/locality?area=kharadi"
     },
