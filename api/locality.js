@@ -11,6 +11,7 @@ const AREAS = {
   hadapsar: { name: "Hadapsar", blurb: "" },
   hinjewadi: { name: "Hinjewadi", blurb: "" },
   "kalyani-nagar": { name: "Kalyani Nagar", blurb: "" },
+  magarpatta: { name: "Magarpatta", blurb: "" },
   kharadi: { name: "Kharadi", blurb: "" },
   kondhwa: { name: "Kondhwa", blurb: "" },
   "koregaon-park": { name: "Koregaon Park", blurb: "" },
