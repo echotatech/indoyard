@@ -122,6 +122,10 @@
       "destination": "/api/locality?area=shivajinagar"
     },
     {
+  "source": "/properties-in-tathawade",
+  "destination": "/api/locality?area=tathawade"
+},
+    {
       "source": "/properties-in-undri",
       "destination": "/api/locality?area=undri"
     },
