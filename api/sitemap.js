@@ -12,7 +12,7 @@ function esc(v) {
 // Same slugs as api/locality.js.
 const AREA_SLUGS = [
   "aundh", "balewadi", "baner", "bavdhan", "hadapsar",
-  "hinjewadi", "kalyani-nagar", "kharadi", "kondhwa", "koregaon-park",
+  "hinjewadi", "kalyani-nagar", "magarpatta", "kharadi", "kondhwa", "koregaon-park",
   "kothrud", "pimple-saudagar", "pimpri-chinchwad", "ravet", "shivajinagar","tathawade",
   "undri", "viman-nagar", "wagholi", "wakad", "yerawada"
 ];
