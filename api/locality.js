@@ -19,6 +19,7 @@ const AREAS = {
   "pimpri-chinchwad": { name: "Pimpri Chinchwad", blurb: "" },
   ravet: { name: "Ravet", blurb: "" },
   shivajinagar: { name: "Shivajinagar", blurb: "" },
+  tathawade: { name: "Tathawade", blurb: "" },
   undri: { name: "Undri", blurb: "" },
   "viman-nagar": { name: "Viman Nagar", blurb: "" },
   wagholi: { name: "Wagholi", blurb: "" },
